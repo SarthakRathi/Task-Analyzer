@@ -136,14 +136,14 @@ The API splits into two distinct workflows:
 
 ## ⏱️ Time Breakdown
 
-- **Project Setup & Architecture:** 30 mins
-- **Backend (Models & Views):** 1 hour
-- **Algorithm Implementation:** 1 hour
-- **Frontend (UI & API Integration):** 1.5 hours
+- **Project Setup & Architecture:** 15 mins
+- **Backend (Models & Views):** 30 mins
+- **Algorithm Implementation:** 30 mins
+- **Frontend (UI & API Integration):** 1 hours
 - **Refinement (Bulk Import logic, UX Polish):** 1 hour
-- **Documentation & Testing:** 45 mins
+- **Documentation & Testing:** 30 mins
 
-**Total Time:** ~5.5 Hours
+**Total Time:** ~3.75 Hours
 
 ---
 

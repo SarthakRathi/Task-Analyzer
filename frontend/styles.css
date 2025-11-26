@@ -117,3 +117,76 @@ textarea {
 .priority-low { background-color: var(--low-priority); color: var(--low-text); border-color: var(--low-text); }
 
 .hidden { display: none; }
+
+/* Custom Checkbox Dropdown Styles */
+.dropdown-check-list {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-check-list .anchor {
+    position: relative;
+    cursor: pointer;
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--secondary);
+}
+
+.dropdown-check-list .anchor:after {
+    position: absolute;
+    content: "";
+    border-left: 2px solid black;
+    border-top: 2px solid black;
+    padding: 5px;
+    right: 15px;
+    top: 30%;
+    transform: rotate(-135deg);
+}
+
+.dropdown-check-list .items {
+    padding: 10px;
+    display: none; /* Hidden by default */
+    margin: 0;
+    border: 1px solid var(--border);
+    border-top: none;
+    position: absolute; /* Floats on top of other content */
+    background: white;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.dropdown-check-list .items.visible {
+    display: block;
+}
+
+.dropdown-check-list .items li {
+    list-style: none;
+    padding: 5px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dropdown-check-list .items li:last-child {
+    border-bottom: none;
+}
+
+/* Make checkboxes easier to click */
+.dropdown-check-list label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: normal;
+    margin: 0;
+}
+
+.dropdown-check-list input {
+    width: auto; /* Reset global input width */
+    margin-right: 10px;
+}

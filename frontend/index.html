@@ -65,12 +65,13 @@
               />
             </div>
             <div class="form-group">
-              <label>Dependencies (IDs)</label>
-              <input
-                type="text"
-                id="dependencies"
-                placeholder="e.g., 1, 4 (Optional)"
-              />
+              <label>Dependencies</label>
+              <div id="depDropdown" class="dropdown-check-list">
+                  <span class="anchor" onclick="toggleDropdown()">Select Dependencies...</span>
+                  <ul id="dependencyList" class="items">
+                    <li><span style="padding:5px; color: gray;">Loading tasks...</span></li>
+                  </ul>
+              </div>
             </div>
           </div>
 
@@ -105,6 +106,9 @@
         </select>
         <button class="btn primary" onclick="analyzeTasks()">
           Analyze Tasks
+        </button>
+        <button class="btn secondary" onclick="getSuggestions()">
+          Get Top 3 (From DB)
         </button>
       </div>
 

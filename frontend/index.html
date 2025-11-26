@@ -1,123 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Task Analyzer</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
     <div class="container">
-      <header>
-        <h1>Smart Task Analyzer</h1>
-        <p>Prioritize your work with intelligent scoring.</p>
-      </header>
+        <header>
+            <h1>Smart Task Analyzer</h1>
+            <p>Prioritize your work with intelligent scoring algorithms.</p>
+        </header>
 
-      <div class="card input-section">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('manual')">
-            Add Single Task
-          </button>
-          <button class="tab-btn" onclick="switchTab('json')">
-            Paste JSON
-          </button>
+        <div class="main-card">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('manual')">
+                    <span class="icon">✍️</span> Manual Entry
+                </button>
+                <button class="tab-btn" onclick="switchTab('json')">
+                    <span class="icon">📋</span> Paste JSON
+                </button>
+            </div>
+
+            <form id="taskForm" class="tab-content active">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Task Title</label>
+                        <input type="text" id="title" placeholder="e.g., Fix critical login bug" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Est. Hours</label>
+                        <input type="number" id="hours" min="0.5" step="0.5" placeholder="2.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Importance (1-10)</label>
+                        <input type="number" id="importance" min="1" max="10" value="5" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Dependencies</label>
+                        <div id="depDropdown" class="dropdown-check-list">
+                            <span class="anchor" onclick="toggleDropdown()">Select Dependencies...</span>
+                            <ul id="dependencyList" class="items">
+                                <li><span class="loading-text">Loading tasks...</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn secondary" onclick="addToQueue()">+ Add to Queue</button>
+                </div>
+            </form>
+
+            <div id="jsonTab" class="tab-content" style="display: none;">
+                <div class="json-header">
+                    <label>Paste JSON Array</label>
+                    <span class="hint-text clickable" onclick="fillSampleData()">
+                        🪄 Need test data? Click here to load sample JSON.
+                    </span>
+                </div>
+                
+                <textarea id="jsonInput" placeholder='[{"title": "Task A", ...}]'></textarea>
+                
+                <div class="action-bar">
+                    <button type="button" class="btn secondary" onclick="loadJson()">Process & Save JSON</button>
+                </div>
+            </div>
+
+            <div class="queue-section">
+                <div class="queue-header">
+                    <div class="header-left">
+                        <h3>Current Queue</h3>
+                        <span class="badge" id="queueCount">0</span>
+                    </div>
+                    <button class="btn sm danger" onclick="clearQueue()">
+                        🗑️ Clear All
+                    </button>
+                </div>
+                <ul id="taskList" class="queue-list"></ul>
+            </div>
         </div>
 
-        <form id="taskForm" class="tab-content active">
-          <div class="form-group">
-            <label>Task Title</label>
-            <input
-              type="text"
-              id="title"
-              placeholder="e.g., Fix login bug"
-              required
-            />
-          </div>
-
-          <div class="row">
-            <div class="form-group">
-              <label>Due Date</label>
-              <input type="date" id="dueDate" required />
+        <div class="controls-card">
+            <div class="strategy-selector">
+                <label for="strategy">Sorting Strategy:</label>
+                <select id="strategy">
+                    <option value="smart">🧠 Smart Balance (Recommended)</option>
+                    <option value="fastest">⚡ Fastest Wins (Low Effort)</option>
+                    <option value="impact">💎 High Impact (Importance)</option>
+                    <option value="deadline">📅 Deadline Driven</option>
+                </select>
             </div>
-            <div class="form-group">
-              <label>Hours (Est.)</label>
-              <input
-                type="number"
-                id="hours"
-                min="0.5"
-                step="0.5"
-                placeholder="2"
-                required
-              />
+            
+            <div class="button-group">
+                <button class="btn primary" onclick="analyzeTasks()">Analyze Queue</button>
+                <button class="btn outline" onclick="getSuggestions()">Get Top 3 (From DB)</button>
             </div>
-          </div>
-
-          <div class="row">
-            <div class="form-group">
-              <label>Importance (1-10)</label>
-              <input
-                type="number"
-                id="importance"
-                min="1"
-                max="10"
-                value="5"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label>Dependencies</label>
-              <div id="depDropdown" class="dropdown-check-list">
-                  <span class="anchor" onclick="toggleDropdown()">Select Dependencies...</span>
-                  <ul id="dependencyList" class="items">
-                    <li><span style="padding:5px; color: gray;">Loading tasks...</span></li>
-                  </ul>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="btn secondary" onclick="addToQueue()">
-            + Add to Queue
-          </button>
-        </form>
-
-        <div id="jsonTab" class="tab-content" style="display: none">
-          <textarea
-            id="jsonInput"
-            placeholder='[{"id": 1, "title": "Task A"...}]'
-          ></textarea>
-          <button type="button" class="btn secondary" onclick="loadJson()">
-            Load JSON
-          </button>
         </div>
 
-        <div class="queue-preview">
-          <h3>Tasks in Queue: <span id="queueCount">0</span></h3>
-          <ul id="taskList"></ul>
+        <div id="resultsArea" class="results-section hidden">
+            <h2 class="section-title">Prioritized Results</h2>
+            <div id="resultsContainer" class="results-grid"></div>
         </div>
-      </div>
-
-      <div class="controls">
-        <label for="strategy">Sorting Strategy:</label>
-        <select id="strategy">
-          <option value="smart">Smart Balance (Recommended)</option>
-          <option value="fastest">Fastest Wins (Low Effort)</option>
-          <option value="impact">High Impact (Importance)</option>
-          <option value="deadline">Deadline Driven</option>
-        </select>
-        <button class="btn primary" onclick="analyzeTasks()">
-          Analyze Tasks
-        </button>
-        <button class="btn secondary" onclick="getSuggestions()">
-          Get Top 3 (From DB)
-        </button>
-      </div>
-
-      <div id="resultsArea" class="results-section hidden">
-        <h2>Prioritized Tasks</h2>
-        <div id="resultsContainer"></div>
-      </div>
     </div>
 
     <script src="script.js"></script>
-  </body>
+</body>
 </html>
